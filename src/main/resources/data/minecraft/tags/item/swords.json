@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "buddycards:buddysteel_sword"
+    "buddycards:buddysteel_sword",
+    "buddycards:charged_buddysteel_sword"
   ]
 }

@@ -53,25 +53,6 @@ public class ConfigManager {
                 .defineInRange("enderling.netherOdds", .005, 0, 1);
         enderlingChanceOverworld = BUILDER.comment("\nOdds for an Enderling to spawn with an Enderman in_enchanting_table.json the Overworld, 0-1, default is 1.5%")
                 .defineInRange("enderling.overOdds", .015, 0, 1);
-
-        deckLimitCommon = BUILDER.comment("\nMax duplicates of a common card for a Buddycards deck, 0-16, default is 4")
-                .defineInRange("deckBuilding.commonDupeLimit", 4, 1, 16);
-        deckLimitUncommon = BUILDER.comment("\nMax duplicates of an uncommon card for a Buddycards deck, 0-16, default is 3")
-                .defineInRange("deckBuilding.uncommonDupeLimit", 3, 1, 16);
-        deckLimitRare = BUILDER.comment("\nMax duplicates of a rare card for a Buddycards deck, 0-16, default is 2")
-                .defineInRange("deckBuilding.rareDupeLimit", 2, 1, 16);
-        deckLimitEpic = BUILDER.comment("\nMax duplicates of an epic card for a Buddycards deck, 0-16, default is 1")
-                .defineInRange("deckBuilding.epicDupeLimit", 1, 1, 16);
-
-        enableBattles = BUILDER.comment("\nEnables Buddycards Battles Beta, default is false. Currently unfinished and buggy. Some bugged cards may cause crashes or other issues.")
-                .define("battles.enabled", false);
-
-        buddysteelRingChance = BUILDER.comment("\nChance to pull an extra card in_enchanting_table.json a pack when using a Buddysteel Ring, 0-1, default is 25%")
-                .defineInRange("misc.buddysteelRingChance", 0.25, 0, 1);
-        chargedRingFoilChance = BUILDER.comment("\nChance for an additional foiled card when using a Charged Buddysteel Ring, 0-1, default is 25%")
-                .defineInRange("misc.buddysteelRingChance", 0.25, 0, 1);
-        chargedRingGradeChance = BUILDER.comment("\nChance to pull an extra card in_enchanting_table.json a pack when using a Charged Buddysteel Ring, 0-1, default is 50%")
-                .defineInRange("misc.buddysteelRingChance", 0.5, 0, 1);
     }
 
     public static ModConfigSpec.DoubleValue zombieChance;
@@ -95,15 +76,4 @@ public class ConfigManager {
     public static ModConfigSpec.DoubleValue enderlingChanceOverworld;
     public static ModConfigSpec.DoubleValue enderlingChanceNether;
     public static ModConfigSpec.DoubleValue enderlingChanceEnd;
-
-    public static ModConfigSpec.IntValue deckLimitCommon;
-    public static ModConfigSpec.IntValue deckLimitUncommon;
-    public static ModConfigSpec.IntValue deckLimitRare;
-    public static ModConfigSpec.IntValue deckLimitEpic;
-
-    public static ModConfigSpec.BooleanValue enableBattles;
-
-    public static ModConfigSpec.DoubleValue buddysteelRingChance;
-    public static ModConfigSpec.DoubleValue chargedRingFoilChance;
-    public static ModConfigSpec.DoubleValue chargedRingGradeChance;
 }
