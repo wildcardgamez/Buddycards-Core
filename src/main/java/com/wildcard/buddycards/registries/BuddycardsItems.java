@@ -33,7 +33,7 @@ public class BuddycardsItems {
         register27Set(CAVE_SET);
         registerCards(HALLOWEEN_BUDDYCARD_REQUIREMENT, HOLIDAY_SET, 1, 3, Rarity.UNCOMMON);
         registerCards(CHRISTMAS_BUDDYCARD_REQUIREMENT, HOLIDAY_SET, 4, 3, Rarity.UNCOMMON);
-        registerCards(ANNIVERSARY_BUDDYCARD_REQUIREMENT, BPC_SET, 1, 5, Rarity.EPIC);
+        registerCards(ANNIVERSARY_BUDDYCARD_REQUIREMENT, BPC_SET, 1, 6, Rarity.EPIC);
         ITEMS.register(eventBus);
     }
 
@@ -58,7 +58,7 @@ public class BuddycardsItems {
     public static final BuddycardRequirement DEFAULT_BUDDYCARD_REQUIREMENT = () -> true;
     public static final BuddycardRequirement HALLOWEEN_BUDDYCARD_REQUIREMENT = () -> Calendar.getInstance().get(Calendar.MONTH) == Calendar.OCTOBER && Calendar.getInstance().get(Calendar.DATE) >= 29;
     public static final BuddycardRequirement CHRISTMAS_BUDDYCARD_REQUIREMENT = () -> Calendar.getInstance().get(Calendar.MONTH) == Calendar.DECEMBER && Calendar.getInstance().get(Calendar.DATE) >= 24 && Calendar.getInstance().get(Calendar.DATE) <= 26;
-    public static final BuddycardRequirement ANNIVERSARY_BUDDYCARD_REQUIREMENT = () -> Calendar.getInstance().get(Calendar.MONTH) == Calendar.DECEMBER && Calendar.getInstance().get(Calendar.DATE) >= 5 && Calendar.getInstance().get(Calendar.DATE) <= 8;
+    public static final BuddycardRequirement ANNIVERSARY_BUDDYCARD_REQUIREMENT = () -> Calendar.getInstance().get(Calendar.MONTH) == Calendar.DECEMBER && Calendar.getInstance().get(Calendar.DATE) >= 5 && Calendar.getInstance().get(Calendar.DATE) <= 12;
 
     public static final SimpleWeightedRandomList<Rarity> DEFAULT_RARITY_WEIGHTS = SimpleWeightedRandomList.<Rarity>builder()
             .add(Rarity.COMMON, 24)
