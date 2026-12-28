@@ -73,7 +73,7 @@ public class BuddycardsItems {
     public static final DeferredItem<BuddycardPackItem> PACK_END = ITEMS.register("buddycard_pack_end", () -> new BuddycardSetPackItem(END_SET, 4, 1, DEFAULT_RARITY_WEIGHTS, DEFAULT_PACK_PROPERTIES));
     public static final DeferredItem<BuddycardPackItem> PACK_CAVE = ITEMS.register("buddycard_pack_cave", () -> new BuddycardSetPackItem(CAVE_SET, 4, 1, DEFAULT_RARITY_WEIGHTS, DEFAULT_PACK_PROPERTIES));
     public static final DeferredItem<BuddycardPackItem> MYSTERY_PACK = ITEMS.register("buddycard_pack_mystery", () -> new MysteryBuddycardPackItem(4, 1, DEFAULT_RARITY_WEIGHTS, false, RARE_PACK_PROPERTIES));
-    //Binders
+    //Card Storage
     public static final DeferredItem<BuddycardBinderItem> BINDER_BASE = ITEMS.register("buddycard_binder_base", () -> new BuddycardBinderItem(DEFAULT_BINDER_PROPERTIES.get(), BASE_SET, Buddycards.buddycardsLocation("textures/gui/buddycard_binder_base.png"), false));
     public static final DeferredItem<BuddycardBinderItem> BINDER_NETHER = ITEMS.register("buddycard_binder_nether", () -> new BuddycardBinderItem(DEFAULT_BINDER_PROPERTIES.get(), NETHER_SET, Buddycards.buddycardsLocation("textures/gui/buddycard_binder_nether.png"), false));
     public static final DeferredItem<BuddycardBinderItem> BINDER_END = ITEMS.register("buddycard_binder_end", () -> new BuddycardBinderItem(DEFAULT_BINDER_PROPERTIES.get(), END_SET, Buddycards.buddycardsLocation("textures/gui/buddycard_binder_end.png"), false));
@@ -82,6 +82,7 @@ public class BuddycardsItems {
     public static final DeferredItem<BuddycardBinderItem> LARGE_BINDER_NETHER = ITEMS.register("large_buddycard_binder_nether", () -> new BuddycardBinderItem(DEFAULT_BINDER_PROPERTIES.get(), NETHER_SET, Buddycards.buddycardsLocation("textures/gui/large_buddycard_binder_nether.png"), true));
     public static final DeferredItem<BuddycardBinderItem> LARGE_BINDER_END = ITEMS.register("large_buddycard_binder_end", () -> new BuddycardBinderItem(DEFAULT_BINDER_PROPERTIES.get(), END_SET, Buddycards.buddycardsLocation("textures/gui/large_buddycard_binder_end.png"), true));
     public static final DeferredItem<BuddycardBinderItem> LARGE_BINDER_CAVE = ITEMS.register("large_buddycard_binder_cave", () -> new BuddycardBinderItem(DEFAULT_BINDER_PROPERTIES.get(), CAVE_SET, Buddycards.buddycardsLocation("textures/gui/large_buddycard_binder_cave.png"), true));
+    public static final DeferredItem<BulkboxItem> BULKBOX = ITEMS.register("bulkbox", () -> new BulkboxItem(DEFAULT_PROPERTIES));
     //Buddysteel Items
     public static final DeferredItem<Item> BUDDYSTEEL_BLEND = ITEMS.register("buddysteel_blend", () -> new Item(DEFAULT_PROPERTIES));
     public static final DeferredItem<Item> BUDDYSTEEL_INGOT = ITEMS.register("buddysteel_ingot", () -> new Item(DEFAULT_PROPERTIES));

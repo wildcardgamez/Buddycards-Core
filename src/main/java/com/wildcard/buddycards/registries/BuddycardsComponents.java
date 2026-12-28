@@ -1,12 +1,14 @@
 package com.wildcard.buddycards.registries;
 
 import com.wildcard.buddycards.Buddycards;
+import com.wildcard.buddycards.item.BulkboxItem;
 import com.wildcard.buddycards.item.component.BinderContents;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.util.ExtraCodecs;
+import net.minecraft.world.item.component.BundleContents;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -29,6 +31,8 @@ public class BuddycardsComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<CompoundTag>> SCANNER_COLLECTION = register("collection", i -> i.persistent(CompoundTag.CODEC).networkSynchronized(ByteBufCodecs.COMPOUND_TAG));
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> COLLECTION_TIER = register("tier", i -> i.persistent(ExtraCodecs.NON_NEGATIVE_INT));
+
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<BulkboxItem.BulkboxContents>> BULKBOX_CONTENTS = register("bulkbox_contents", i -> i.persistent(BulkboxItem.BulkboxContents.CODEC).networkSynchronized(BulkboxItem.BulkboxContents.STREAM_CODEC).cacheEncoding());
 
     public static <T>DeferredHolder<DataComponentType<?>, DataComponentType<T>> register(String name, UnaryOperator<DataComponentType.Builder<T>> builder) {
         return COMPONENTS.register(name, () -> builder.apply(DataComponentType.builder()).build());
