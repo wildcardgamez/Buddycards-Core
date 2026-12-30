@@ -16,12 +16,14 @@ import com.wildcard.buddycards.registries.BuddycardsItems;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.component.DyedItemColor;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
@@ -86,5 +88,10 @@ public class ClientStuff {
         event.register(BuddycardsMisc.SCANNER_MENU.get(), ScannerScreen::new);
         event.register(BuddycardsMisc.GRADER_MENU.get(), GraderScreen::new);
         event.register(BuddycardsMisc.CHARGER_MENU.get(), ChargerScreen::new);
+    }
+
+    @SubscribeEvent
+    public static void registerColors(RegisterColorHandlersEvent.Item event) {
+        event.register((i, t) -> t == 0 ? DyedItemColor.getOrDefault(i, 0xFFFFFFFF) : -1, BuddycardsItems.BULK_BOX.get());
     }
 }

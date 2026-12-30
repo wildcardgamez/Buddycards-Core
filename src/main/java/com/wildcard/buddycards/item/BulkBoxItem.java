@@ -3,6 +3,7 @@ package com.wildcard.buddycards.item;
 import com.wildcard.buddycards.item.component.BulkBoxContents;
 import com.wildcard.buddycards.registries.BuddycardsComponents;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -124,11 +125,12 @@ public class BulkBoxItem extends Item {
     }
 
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
+        if (stack.has(DataComponents.DYED_COLOR))
+            tooltipComponents.add(Component.translatable("item.dyed").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY));
         BulkBoxContents contents = stack.get(BuddycardsComponents.BULKBOX_CONTENTS);
         if (contents != null) {
             tooltipComponents.add(Component.translatable("item.buddycards.bulk_box.fullness", contents.cardAmt(), BulkBoxContents.MAX_SIZE).withStyle(ChatFormatting.GRAY));
         }
-
     }
 
     public void onDestroyed(ItemEntity itemEntity) {
