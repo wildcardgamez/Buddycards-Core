@@ -49,6 +49,11 @@ public class ClientStuff {
                 return stack.get(BuddycardsComponents.COLLECTION_TIER);
             return 0;
         }));
+        event.enqueueWork(() -> ItemProperties.register(BuddycardsItems.BULK_BOX.get(), Buddycards.buddycardsLocation("full"), (stack, world, entity, idk) -> {
+            if (stack.has(BuddycardsComponents.BULKBOX_CONTENTS))
+                return stack.get(BuddycardsComponents.BULKBOX_CONTENTS).isFull() ? 1 : 0;
+            return 0;
+        }));
         for (DeferredHolder<Item, ? extends Item> item : BuddycardsItems.ITEMS.getEntries()) {
             if (item.get() instanceof ICollectionTieredItem)
                 event.enqueueWork(() -> ItemProperties.register(item.get(), Buddycards.buddycardsLocation("tier"), (stack, world, entity, idk) -> {

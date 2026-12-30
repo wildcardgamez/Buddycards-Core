@@ -1,0 +1,14 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "buddycards:item/bulk_box_open"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "buddycards:full": 1
+      },
+      "model": "buddycards:item/bulk_box_full"
+    }
+  ]
+}

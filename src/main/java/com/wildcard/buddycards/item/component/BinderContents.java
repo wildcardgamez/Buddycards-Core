@@ -25,8 +25,8 @@ public final class BinderContents {
     private final int hashCode;
 
     private BinderContents(NonNullList<ItemStack> items) {
-        if (items.size() > 1024) {
-            throw new IllegalArgumentException("Got " + items.size() + " items, but maximum is 1024");
+        if (items.size() > MAX_SIZE) {
+            throw new IllegalArgumentException("Got " + items.size() + " items, but maximum is " + MAX_SIZE);
         } else {
             this.items = items;
             this.hashCode = ItemStack.hashStackList(items);
@@ -101,14 +101,14 @@ public final class BinderContents {
 
     public void copyInto(NonNullList<ItemStack> list) {
         for(int i = 0; i < list.size(); ++i) {
-            ItemStack itemstack = i < this.items.size() ? (ItemStack)this.items.get(i) : ItemStack.EMPTY;
+            ItemStack itemstack = i < this.items.size() ? this.items.get(i) : ItemStack.EMPTY;
             list.set(i, itemstack.copy());
         }
 
     }
 
     public ItemStack copyOne() {
-        return this.items.isEmpty() ? ItemStack.EMPTY : ((ItemStack)this.items.get(0)).copy();
+        return this.items.isEmpty() ? ItemStack.EMPTY : this.items.get(0).copy();
     }
 
     public Stream<ItemStack> stream() {
@@ -152,7 +152,7 @@ public final class BinderContents {
 
     public ItemStack getStackInSlot(int slot) {
         this.validateSlotIndex(slot);
-        return ((ItemStack)this.items.get(slot)).copy();
+        return this.items.get(slot).copy();
     }
 
     private void validateSlotIndex(int slot) {

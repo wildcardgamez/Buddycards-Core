@@ -6,6 +6,7 @@ import com.wildcard.buddycards.gear.BuddycardsToolTier;
 import com.wildcard.buddycards.gear.MedalTypes;
 import com.wildcard.buddycards.item.*;
 import com.wildcard.buddycards.item.component.BinderContents;
+import com.wildcard.buddycards.item.component.BulkBoxContents;
 import com.wildcard.buddycards.item.tiered.*;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
@@ -82,7 +83,7 @@ public class BuddycardsItems {
     public static final DeferredItem<BuddycardBinderItem> LARGE_BINDER_NETHER = ITEMS.register("large_buddycard_binder_nether", () -> new BuddycardBinderItem(DEFAULT_BINDER_PROPERTIES.get(), NETHER_SET, Buddycards.buddycardsLocation("textures/gui/large_buddycard_binder_nether.png"), true));
     public static final DeferredItem<BuddycardBinderItem> LARGE_BINDER_END = ITEMS.register("large_buddycard_binder_end", () -> new BuddycardBinderItem(DEFAULT_BINDER_PROPERTIES.get(), END_SET, Buddycards.buddycardsLocation("textures/gui/large_buddycard_binder_end.png"), true));
     public static final DeferredItem<BuddycardBinderItem> LARGE_BINDER_CAVE = ITEMS.register("large_buddycard_binder_cave", () -> new BuddycardBinderItem(DEFAULT_BINDER_PROPERTIES.get(), CAVE_SET, Buddycards.buddycardsLocation("textures/gui/large_buddycard_binder_cave.png"), true));
-    public static final DeferredItem<BulkboxItem> BULKBOX = ITEMS.register("bulkbox", () -> new BulkboxItem(DEFAULT_PROPERTIES));
+    public static final DeferredItem<BulkBoxItem> BULK_BOX = ITEMS.register("bulk_box", () -> new BulkBoxItem(new Item.Properties().stacksTo(8).component(BuddycardsComponents.BULKBOX_CONTENTS, BulkBoxContents.EMPTY)));
     //Buddysteel Items
     public static final DeferredItem<Item> BUDDYSTEEL_BLEND = ITEMS.register("buddysteel_blend", () -> new Item(DEFAULT_PROPERTIES));
     public static final DeferredItem<Item> BUDDYSTEEL_INGOT = ITEMS.register("buddysteel_ingot", () -> new Item(DEFAULT_PROPERTIES));

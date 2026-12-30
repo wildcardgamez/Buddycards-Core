@@ -96,6 +96,8 @@
   "item.buddycards.large_buddycard_binder_end": "Large Buddycard Binder",
   "item.buddycards.large_buddycard_binder_cave": "Large Buddycard Binder",
   "item.buddycards.ender_buddycard_binder": "Ender Binder",
+  "item.buddycards.bulk_box": "Bulk Box",
+  "item.buddycards.bulk_box.fullness": "%d/%d",
   "item.buddycards.buddysteel_blend": "Buddysteel Blend",
   "item.buddycards.buddysteel_ingot": "Buddysteel Ingot",
   "item.buddycards.buddysteel_nugget": "Buddysteel Nugget",
